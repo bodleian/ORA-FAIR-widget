@@ -1,0 +1,71 @@
+<!--
+Assuming a json result in the ORA Fair Result format (https://github.com/bodleian/ORA-FAIR-widget/blob/main/FAIR_RESULT_FORMAT.md): 
+
+: {
+ "timestamp": "1970-01-01T00:00:00Z",
+ "uuid": "uuid_12345678-1234-1234-1234-12345678abcd",
+ "testedguid": "",
+ "testinfo": {
+ "testingendpoint": {
+ "url": "[https://fair-tests.fairsharing.org/test/ft_f1_m_metadata_id_unique](context:placeholder?category=other&name=https%3A%2F%2Ffair-tests.fairsharing.org%2Ftest%2Fft_f1_m_metadata_id_unique)",
+ "software": "FAIR Champion",
+ "version": "1.1.8"
+ },
+ "testdate": "2026-07-08T14:25:00+00:00",
+ "status": "success",
+ "testguid": "urn:fairchampionoutput:1a968668-fe4c-4596-a3a9-a56f7c6971d6"
+ },
+ "testresult": {
+ "results": {
+ "FAIR": {"status": "PASS", "result": "75%"},
+ "F": {"status": "PASS", "result": "75%"},
+ "A": {"status": "PASS", "result": "100%"},
+ "I": {"status": "PASS", "result": "100%"},
+ "R": {"status": "PASS", "result": "75%"},
+ "F1": {"status": "PASS", "result": "100%"},
+ "F2": {"status": "PASS", "result": "100%"},
+ "F3": {"status": "PASS", "result": "100%"},
+ "F4": {"status": "FAIL", "result": "0%"},
+ "A1.1": {"status": "PASS", "result": "100%"},
+ "A1.2": {"status": "FAIL", "result": "50%"},
+ "A2": {"status": "PASS", "result": "100%"},
+ "I1": {"status": "PASS", "result": "100%"},
+ "I2": {"status": "indeterminate", "result": null},
+ "I3": {"status": "PASS", "result": "100%"},
+ "R1.1": {"status": "PASS", "result": "100%"},
+ "R1.2": {"status": "FAIL", "result": "50%"},
+ "R1.3": {"status": "PASS", "result": "100%"}
+ }
+ }
+}
+
+
+-->
+
+<html>
+  <div id="fair-block" class="stats-block col-12 col-sm-3">
+    <div id="fair-chart"></div>
+  </div>
+
+  <script>
+    FAIRChart.create("#fair-chart", {
+      totalScore: "75%",
+      individualScores: [
+        "100%",  // F1
+        "100%",  // F2
+        "100%",  // F3
+        "0%",    // F4
+        "100%",  // A1.1
+        "50%",   // A1.2
+        "100%",  // A2
+        "100%",  // I1
+        null,    // I2
+        "100%",  // I3
+        "100%",  // R1.1
+        "50%",   // R1.2
+        "100%"   // R1.3
+      ],
+      aboutUrl: "/FAIR"
+    });
+  </script>
+</html>
