@@ -1,4 +1,7 @@
 <!--
+Embed within an HTML page with the FAIR Chart javascript included: `<script src="fair-chart.min.js"></script>`
+
+
 Assuming a json result in the ORA Fair Result format (https://github.com/bodleian/ORA-FAIR-widget/blob/main/FAIR_RESULT_FORMAT.md): 
 
 : {
@@ -42,33 +45,30 @@ Assuming a json result in the ORA Fair Result format (https://github.com/bodleia
 
 -->
 
-<html>
- <head>
-  <script src="fair-chart.min.js"></script>
- </head>
-  <div id="fair-block" class="stats-block col-12 col-sm-3">
-    <div id="fair-chart"></div>
-  </div>
 
-  <script>
-    FAIRChart.create("#fair-chart", {
-      totalScore: "75%",
-      individualScores: [
-        "100%",  // F1
-        "100%",  // F2
-        "100%",  // F3
-        "0%",    // F4
-        "100%",  // A1.1
-        "50%",   // A1.2
-        "100%",  // A2
-        "100%",  // I1
-        null,    // I2
-        "100%",  // I3
-        "100%",  // R1.1
-        "50%",   // R1.2
-        "100%"   // R1.3
-      ],
-      aboutUrl: "/FAIR"
-    });
-  </script>
-</html>
+<div id="fair-block" class="stats-block col-12 col-sm-3">
+  <div id="fair-chart"></div>
+</div>
+
+<script>
+  FAIRChart.create("#fair-chart", {
+    totalScore: "75%",
+    individualScores: [
+      "100%", // F1
+      "100%", // F2
+      "100%", // F3
+      "0%",   // F4
+      "100%", // A1.1
+      "50%",  // A1.2
+      "100%", // A2
+      "100%", // I1
+      "",     // I2 — blank means not tested
+      "100%", // I3
+      "100%", // R1.1
+      "50%",  // R1.2
+      "100%"  // R1.3
+    ],
+    aboutUrl: "/FAIR"
+  });
+</script>
+
